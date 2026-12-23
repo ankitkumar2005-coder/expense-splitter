@@ -101,19 +101,19 @@ Health check: `GET http://localhost:5000/api/health` → `{"ok":true,"service":"
 
 **Login**
 
-![Login page](docs/screenshots/01-login.png)
+![Login page](docs/screenshots/login.jpeg)
 
 **Register**
 
-![Register page](docs/screenshots/02-register.png)
+![Register page](docs/screenshots/register.jpeg)
 
 **Groups list + create group**
 
-![Groups list](docs/screenshots/03-groups.png)
+![Groups list](docs/screenshots/groups.jpeg)
 
 **Group detail — balances, settle-up, expenses, add expense**
 
-![Group detail](docs/screenshots/04-group-detail.png)
+![Group detail](docs/screenshots/group_detail.jpeg)
 
 **Walkthrough** — register → create group with member emails → click into group → add expense (description, amount ₹, payer, split among) → balances show per-member nets + settle-up ("X pays Y ₹Z"). Adding another expense recalculates.
 
