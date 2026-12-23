@@ -38,6 +38,27 @@ describe('POST /api/groups', () => {
     expect(res.status).toBe(400);
   });
 
+  it('creates a group with memberEmails resolved to ids', async () => {
+    const alice = await registerUser(app, { name: 'Alice' });
+    const bob = await registerUser(app, { name: 'Bob' });
+    const res = await request(app)
+      .post('/api/groups')
+      .set('Authorization', `Bearer ${alice.token}`)
+      .send({ name: 'Email Group', memberEmails: [bob.email] });
+    expect(res.status).toBe(201);
+    expect(res.body.group.members).toHaveLength(2);
+  });
+
+  it('rejects unknown member emails with 400', async () => {
+    const alice = await registerUser(app, { name: 'Alice' });
+    const res = await request(app)
+      .post('/api/groups')
+      .set('Authorization', `Bearer ${alice.token}`)
+      .send({ name: 'Bad', memberEmails: ['nobody@example.com'] });
+    expect(res.status).toBe(400);
+    expect(res.body.error).toMatch(/Unknown member email/);
+  });
+
   it('rejects without auth with 401', async () => {
     const res = await request(app).post('/api/groups').send({ name: 'X' });
     expect(res.status).toBe(401);

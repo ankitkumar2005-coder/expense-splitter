@@ -9,10 +9,23 @@ const router = express.Router();
 router.use(requireAuth);
 
 router.post('/', async (req, res) => {
-  const { name, memberIds } = createGroupSchema.parse(req.body);
+  const { name, memberIds, memberEmails } = createGroupSchema.parse(req.body);
   const ownerId = req.user.id;
 
-  const uniqueMembers = [...new Set([ownerId, ...memberIds])];
+  let emailIds = [];
+  if (memberEmails.length > 0) {
+    const emailUsers = await User.find({ email: { $in: memberEmails } }).select('email');
+    const foundEmails = new Set(emailUsers.map((u) => u.email));
+    const missing = [...new Set(memberEmails)].filter((e) => !foundEmails.has(e));
+    if (missing.length > 0) {
+      const err = new Error(`Unknown member email(s): ${missing.join(', ')}`);
+      err.status = 400;
+      throw err;
+    }
+    emailIds = emailUsers.map((u) => String(u._id));
+  }
+
+  const uniqueMembers = [...new Set([ownerId, ...memberIds, ...emailIds])];
 
   const existing = await User.find({ _id: { $in: uniqueMembers } }).select('_id');
   if (existing.length !== uniqueMembers.length) {
