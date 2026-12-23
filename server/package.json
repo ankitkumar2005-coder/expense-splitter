@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "description": "Express API for Expense Splitter (Splitwise-lite)",
   "main": "src/server.js",
   "scripts": {
     "dev": "node --watch src/server.js",
